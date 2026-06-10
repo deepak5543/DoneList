@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DoneList</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/all.min.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-check-double"></i> DoneList</h2>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button onclick="filterTasks('all')" class="nav-item active" id="btn-all">
+                    <i class="fas fa-list"></i> All Tasks
+                </button>
+                <button onclick="filterTasks('pending')" class="nav-item" id="btn-pending">
+                    <i class="fas fa-clock"></i> Pending
+                </button>
+                <button onclick="filterTasks('completed')" class="nav-item" id="btn-completed">
+                    <i class="fas fa-check-circle"></i> Completed
+                </button>
+
+                <div class="nav-divider"></div>
+
+                <button onclick="filterTasks('deleted')" class="nav-item" id="btn-trash">
+                    <i class="fas fa-trash-alt"></i> Trash
+                </button>
+            </nav>
+
+            <div class="sidebar-add-section">
+                <div class="input-group">
+                    <input type="text" id="taskInput" placeholder="New task...">
+                    <input type="date" id="dateInput">
+                    <button id="addTaskBtn"><i class="fas fa-plus"></i> Add</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="content-header">
+                <h1 id="current-view-title">All Tasks</h1>
+
+                <!-- Profile Action in the Top Right -->
+                <div class="user-profile-widget" onclick="window.location.href='profile.html'">
+                    <span id="displayUsername">...</span>
+                    <i class="fas fa-user-circle"></i>
+                </div>
+            </header>
+
+            <section class="task-container">
+                <ul id="taskList"></ul>
+            </section>
+        </main>
+    </div>
+
+    <!-- Edit Modal (Simple overlay) -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <h3>Edit Task</h3>
+            <input type="text" id="editTaskInput">
+            <input type="date" id="editDateInput">
+            <div class="modal-actions">
+                <button onclick="closeEditModal()" class="btn">Cancel</button>
+                <button onclick="saveEdit()" class="btn btn-restore">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .profile-container {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--bg-light);
+        }
+        .profile-card {
+            background: var(--white);
+            padding: 15px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 250px;
+        }
+        .profile-card h3 { margin-bottom: 12px; font-size: 0.90rem; text-align: center; color: var(--secondary-color); }
+        .profile-form { display: flex; flex-direction: column; gap: 8px; }
+        .form-group { display: flex; flex-direction: column; gap: 2px; }
+        .form-group label { font-size: 0.6rem; font-weight: 600; color: var(--text-muted); }
+        .profile-form input {
+            padding: 6px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 0.5rem;
+        }
+        .profile-actions { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+        .profile-actions button, .btn-logout {
+            width: 100%;
+            padding: 8px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            font-size: 0.60rem;
+            cursor: pointer;
+            border: none;
+        }
+        .btn-save { background-color: var(--accent-color); color: white; }
+        .btn-back { background-color: #f1f1f1; color: var(--text-color); }
+
+        .logout-form { margin-top: 5px; width: 100%; }
+        .btn-logout {
+            background-color: #fff1f0;
+            color: var(--danger-color);
+            border: 1px solid #ffa39e;
+        }
+    </style>
+</head>
+<body>
+    <div class="profile-container">
+        <div class="profile-card">
+            <h3>Profile</h3>
+            <form class="profile-form" id="profileForm">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="profUsername" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="profEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="tel" id="profPhone" required>
+                </div>
+
+                <div class="profile-actions">
+                    <button type="submit" class="btn-save">Save Changes</button>
+                    <button type="button" class="btn-back" onclick="window.location.href='index.html'">Back</button>
+                </div>
+            </form>
+
+            <form action="/api/auth/logout" method="POST" class="logout-form">
+                <button type="submit" class="btn-logout">Logout</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        async function loadProfile() {
+            try {
+                const response = await fetch('/api/auth/me');
+                if (response.ok) {
+                    const user = await response.json();
+                    document.getElementById('profUsername').value = user.username;
+                    document.getElementById('profEmail').value = user.email;
+                    document.getElementById('profPhone').value = user.phoneNumber;
+                } else if (response.status === 401) {
+                    window.location.href = 'login.html';
+                }
+            } catch (error) {
+                console.error('Error loading profile:', error);
+            }
+        }
+
+        document.getElementById('profileForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const payload = {
+                username: document.getElementById('profUsername').value,
+                email: document.getElementById('profEmail').value,
+                phoneNumber: document.getElementById('profPhone').value
+            };
+
+            try {
+                const response = await fetch('/api/auth/me', {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (response.ok) {
+                    alert('Updated!');
+                } else {
+                    alert('Failed.');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        });
+
+        loadProfile();
+    </script>
+</body>
+</html>

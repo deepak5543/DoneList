@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DoneList - Register</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .auth-container {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--bg-light);
+        }
+        .auth-card {
+            background: var(--white);
+            padding: 20px; /* Reduced from 30px */
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 320px; /* Reduced from 380px */
+            text-align: center;
+        }
+        .auth-card h2 { margin-bottom: 15px; font-size: 1rem; color: var(--secondary-color); }
+        .auth-form { display: flex; flex-direction: column; gap: 8px; } /* Tighter gap */
+
+        .auth-form input, .auth-form select {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 0.5rem;
+        }
+
+        .phone-group {
+            display: flex;
+            gap: 5px;
+        }
+        .phone-group select {
+            width: 80px; /* Narrower select */
+            flex-shrink: 0;
+            padding: 10px 5px;
+        }
+        .phone-group input {
+            flex: 1;
+        }
+
+        .auth-form button {
+            padding: 10px;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            font-size: 0.6rem;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+        .auth-footer { margin-top: 12px; font-size: 0.5rem; color: var(--text-muted); }
+        .auth-footer a { color: var(--primary-color); text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <h2>Register</h2>
+            <form class="auth-form" id="registerForm">
+                <input type="text" id="regUsername" placeholder="Username" required>
+                <input type="email" id="regEmail" placeholder="Email" required>
+
+                <div class="phone-group">
+                    <select id="countryCode" onchange="updatePhoneValidation()">
+                        <option value="+1" data-digits="10">+1</option>
+                        <option value="+44" data-digits="11">+44</option>
+                        <option value="+91" data-digits="10" selected>+91</option>
+                        <option value="+61" data-digits="10">+61</option>
+                    </select>
+                    <input type="tel" id="regPhone" placeholder="Phone" required>
+                </div>
+
+                <input type="password" id="regPassword" placeholder="Password" required>
+                <button type="submit">Register</button>
+            </form>
+            <div class="auth-footer">
+                Already have an account? <a href="login.html">Login</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function updatePhoneValidation() {
+            const phoneInput = document.getElementById('regPhone');
+            const countrySelect = document.getElementById('countryCode');
+            const selectedOption = countrySelect.options[countrySelect.selectedIndex];
+            const digits = selectedOption.getAttribute('data-digits');
+
+            phoneInput.minLength = digits;
+            phoneInput.maxLength = digits;
+            phoneInput.pattern = `[0-9]{${digits}}`;
+            phoneInput.placeholder = `${digits} digits`;
+        }
+
+        updatePhoneValidation();
+
+        document.getElementById('registerForm').addEventListener('submit', async function(event) {
+            event.preventDefault();
+            const phoneInput = document.getElementById('regPhone');
+            if (!phoneInput.checkValidity()) {
+                alert(`Enter exactly ${phoneInput.maxLength} digits.`);
+                return;
+            }
+
+            const username = document.getElementById('regUsername').value;
+            const email = document.getElementById('regEmail').value;
+            const countryCode = document.getElementById('countryCode').value;
+            const phoneNumber = countryCode + phoneInput.value;
+            const password = document.getElementById('regPassword').value;
+
+            try {
+                const response = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, email, phoneNumber, password })
+                });
+
+                if (response.ok) {
+                    alert('Registration successful! Please log in.');
+                    window.location.href = 'login.html';
+                } else {
+                    const errorText = await response.text();
+                    alert('Registration failed: ' + errorText);
+                }
+            } catch (error) {
+                console.error('Error during registration:', error);
+            }
+        });
+    </script>
+</body>
+</html>

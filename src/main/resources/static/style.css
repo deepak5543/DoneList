@@ -1,0 +1,399 @@
+:root {
+    --primary-color: #3498db;
+    --secondary-color: #2c3e50;
+    --accent-color: #2ecc71;
+    --danger-color: #e74c3c;
+    --warning-color: #f1c40f;
+    --bg-light: #f4f7f6;
+    --sidebar-bg: #1e272e;
+    --sidebar-hover: #2f3640;
+    --text-color: #2d3436;
+    --text-muted: #636e72;
+    --white: #ffffff;
+    --border-radius: 6px;
+    --shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+    --transition: all 0.2s ease;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-color);
+    line-height: 1.4;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.app-layout {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    width: 180px;
+    flex-shrink: 0;
+    background-color: var(--sidebar-bg);
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+    height: 100%;
+    position: sticky;
+    top: 0;
+}
+
+.sidebar-header {
+    padding: 20px 15px 10px;
+    text-align: center;
+}
+
+.sidebar-header h2 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.sidebar-nav {
+    flex: 1;
+    overflow-y: auto;
+    padding-top: 10px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Hide scrollbar for sidebar nav */
+.sidebar-nav::-webkit-scrollbar {
+    width: 4px;
+}
+.sidebar-nav::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.1);
+}
+
+.nav-item {
+    width: 100%;
+    padding: 10px 16px;
+    background: none;
+    border: none;
+    color: #a4b0be;
+    text-align: left;
+    font-size: 0.70rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: var(--transition);
+}
+
+.nav-item:hover {
+    background-color: var(--sidebar-hover);
+    color: var(--white);
+}
+
+.nav-item.active {
+    background-color: rgba(52, 152, 219, 0.15);
+    color: var(--primary-color);
+    border-right: 3px solid var(--primary-color);
+}
+
+.nav-divider {
+    margin: auto 0 8px;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Add Task Section at the Bottom of Sidebar */
+.sidebar-add-section {
+    padding: 15px;
+    background-color: rgba(0,0,0,0.2);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#taskInput, #dateInput {
+    width: 100%;
+    padding: 8px 10px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--border-radius);
+    color: var(--white);
+    font-size: 0.70rem;
+    transition: var(--transition);
+}
+
+#dateInput::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+}
+
+#taskInput:focus, #dateInput:focus {
+    outline: none;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: var(--primary-color);
+}
+
+#addTaskBtn {
+    width: 100%;
+    padding: 8px;
+    background-color: var(--accent-color);
+    color: var(--white);
+    border: none;
+    border-radius: var(--border-radius);
+    font-weight: 600;
+    font-size: 0.70rem;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+#addTaskBtn:hover {
+    background-color: #27ae60;
+}
+
+/* Main Content Styling */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-light);
+    height: 100vh;
+    overflow: hidden;
+}
+
+.content-header {
+    padding: 15px 30px;
+    background-color: var(--white);
+    border-bottom: 1px solid #edf2f7;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.content-header h1 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--secondary-color);
+}
+
+/* User Profile Widget Styles */
+.user-profile-widget {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    padding: 6px 12px;
+    border-radius: 20px;
+    transition: var(--transition);
+    background-color: #f8fafc;
+}
+
+.user-profile-widget:hover {
+    background-color: #e2e8f0;
+}
+
+.user-profile-widget span {
+    font-size: 0.50rem;
+    font-weight: 600;
+    color: var(--secondary-color);
+}
+
+.user-profile-widget i {
+    font-size: 1.4rem;
+    color: var(--primary-color);
+}
+
+.task-container {
+    flex: 1;
+    padding: 20px 30px;
+    overflow-y: auto;
+}
+
+#taskList {
+    list-style: none;
+    max-width: 700px;
+}
+
+.task-item {
+    background-color: var(--white);
+    padding: 10px 16px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+    transition: var(--transition);
+    border: 1px solid #f0f0f0;
+}
+
+.task-item:hover {
+    transform: translateX(3px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    border-color: #e0e0e0;
+}
+
+.task-content {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+}
+
+.task-title {
+    font-size: 0.70rem;
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+.task-date {
+    font-size: 0.60rem;
+    color: var(--text-muted);
+}
+
+.task-item.completed .task-title, .task-item.completed .task-date {
+    text-decoration: line-through;
+    color: var(--text-muted);
+}
+
+.task-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* Button Variants */
+.btn {
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.60rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: var(--transition);
+}
+
+.btn-complete {
+    background-color: #ebf5ff;
+    color: var(--primary-color);
+}
+
+.btn-complete:hover {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+.btn-edit {
+    background-color: #f5f6f7;
+    color: var(--secondary-color);
+}
+
+.btn-edit:hover {
+    background-color: var(--secondary-color);
+    color: var(--white);
+}
+
+.btn-undo {
+    background-color: #fff8e6;
+    color: var(--warning-color);
+}
+
+.btn-undo:hover {
+    background-color: var(--warning-color);
+    color: var(--white);
+}
+
+.btn-delete {
+    background-color: #fff1f0;
+    color: var(--danger-color);
+}
+
+.btn-delete:hover {
+    background-color: var(--danger-color);
+    color: var(--white);
+}
+
+.btn-restore {
+    background-color: #e6ffed;
+    color: var(--accent-color);
+}
+
+.btn-restore:hover {
+    background-color: var(--accent-color);
+    color: var(--white);
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 30px;
+    color: var(--text-muted);
+}
+
+.empty-state i {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 10px;
+    opacity: 0.3;
+}
+
+/* Modal Styling */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background-color: var(--white);
+    padding: 20px;
+    border-radius: var(--border-radius);
+    width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.modal-content h3 {
+    font-size: 0.90rem;
+    color: var(--secondary-color);
+}
+
+.modal-content input {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 0.7rem;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
